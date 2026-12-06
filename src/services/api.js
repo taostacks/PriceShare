@@ -24,6 +24,12 @@ export const authRegister = (data) => api.post('/auth/register', data);
 export const authLogin    = (data) => api.post('/auth/login', data);
 export const authLogout         = ()     => api.post('/auth/logout');
 export const authChangePassword = (data) => api.post('/auth/change-password', data);
+export const forgotPassword = (data) => api.post('/auth/forgot-password', data);
+export const resetPassword = (data) => api.post('/auth/reset-password', data);
+export const verifyTwoFactor = (data) => api.post('/auth/verify-2fa', data);
+export const resendEmailVerification = () => api.post('/auth/resend-verification');
+export const enableTwoFactor = () => api.post('/auth/2fa/enable');
+export const disableTwoFactor = (password) => api.post('/auth/2fa/disable', { password });
 
 // ── Current User ───────────────────────────────────────────────────────────
 export const getMe          = ()     => api.get('/users/me');
@@ -64,6 +70,18 @@ export const getAlerts    = (params) => api.get('/alerts', { params });
 // ── Public User ────────────────────────────────────────────────────────────
 export const getUser      = (id) => api.get(`/users/${id}`);
 export const getUserPosts = (id) => api.get(`/users/${id}/posts`);
+
+// Notifications and messages
+export const getNotifications = (params) => api.get('/notifications', { params });
+export const markNotificationRead = (id) => api.post(`/notifications/${id}/read`);
+export const markAllNotificationsRead = () => api.post('/notifications/read-all');
+export const getConversations = () => api.get('/messages/conversations');
+export const getOrCreateConversation = (userId) => api.post(`/messages/conversations/${userId}`);
+export const getMessages = (conversationId) => api.get(`/messages/conversations/${conversationId}/messages`);
+export const sendMessage = (conversationId, body) => api.post(`/messages/conversations/${conversationId}/messages`, { body });
+
+// Escalations
+export const createEscalation = (data) => api.post('/escalations', data);
 
 // ── Public Taxonomy ─────────────────────────────────────────────────────────
 export const getCategories = () => api.get('/categories');

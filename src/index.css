@@ -14,20 +14,18 @@ body {
 
 /* ── DESKTOP: push content right of the fixed sidebar ── */
 @media (min-width: 769px) {
-  /* Regular app pages — constrained width for comfortable reading */
-  main:not(.admin-main) {
+  /* All pages (user + admin) fill the full width beside the sidebar */
+  main {
     margin-left: 220px !important;
     padding: 32px 40px !important;
-    max-width: 900px !important;
-  }
-
-  /* Admin pages — full width for data tables */
-  main.admin-main {
-    margin-left: 220px !important;
-    padding: 32px 28px !important;
     max-width: none !important;
     width: calc(100% - 220px) !important;
     box-sizing: border-box;
+  }
+
+  /* Admin pages get slightly tighter horizontal padding (more data density) */
+  main.admin-main {
+    padding: 32px 28px !important;
   }
 }
 

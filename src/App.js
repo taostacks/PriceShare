@@ -21,7 +21,8 @@ import AdminPosts from './pages/admin/AdminPosts';
 import AdminComments from './pages/admin/AdminComments';
 import AdminAlerts from './pages/admin/AdminAlerts';
 import AdminCategories from './pages/admin/AdminCategories';
-// import GovReport from './pages/GovReport';
+import GovReport from './pages/GovReport';
+import Messages from './pages/Messages';
 
 // Scrolls window to top on every route change
 function ScrollToTop() {
@@ -53,7 +54,8 @@ function AppContent({ showOnboarding, setShowOnboarding }) {
         <Route path="/settings"  element={<Settings />} />
         <Route path="/post/:id"  element={<PostDetail />} />
         <Route path="/profile"    element={<ProfilePage />} />
-        {/* <Route path="/report" element={<GovReport />} /> */}
+        <Route path="/report" element={<GovReport />} />
+        <Route path="/messages" element={<Messages />} />
 
         {/* ── Admin Routes ─────────────────────────────────────── */}
         <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />

@@ -4,7 +4,16 @@ import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { deleteMe, authChangePassword, updateSettings, updateMe, getMe, getUserPosts } from '../services/api';
+import {
+  deleteMe,
+  authChangePassword,
+  updateSettings,
+  updateMe,
+  getMe,
+  getUserPosts,
+  enableTwoFactor,
+  disableTwoFactor,
+} from '../services/api';
 import Sidebar from '../components/Sidebar';
 import HapticButton from '../components/HapticButton';
 import { SkeletonRow, SkeletonBlock } from '../components/SkeletonCard';
@@ -117,6 +126,7 @@ function Settings() {
         if (u.privacy_settings) setPrivacy((prev) => ({ ...prev, ...u.privacy_settings }));
         if (u.language) changeLanguage(u.language);
         if (u.state) setRegion(u.state);
+        setTwoFA(Boolean(u.two_factor_enabled));
       })
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -377,7 +387,23 @@ function Settings() {
                     icon="🛡️"
                     label={t('Enable 2FA')}
                     desc={twoFA ? t('Your account has an extra layer of protection') : t('Add an extra layer of security')}
-                    right={<Toggle theme={theme} value={twoFA} onChange={(v) => { setTwoFA(v); showToast(v ? '2FA enabled! 🛡️' : '2FA disabled', v ? 'success' : 'warning'); }} />}
+                    right={<Toggle theme={theme} value={twoFA} onChange={async (v) => {
+                      try {
+                        if (v) {
+                          await enableTwoFactor();
+                          setTwoFA(true);
+                          showToast('2FA enabled! A code will be emailed at login.', 'success');
+                        } else {
+                          const password = window.prompt('Enter your password to disable 2FA');
+                          if (!password) return;
+                          await disableTwoFactor(password);
+                          setTwoFA(false);
+                          showToast('2FA disabled', 'warning');
+                        }
+                      } catch (error) {
+                        showToast(error.response?.data?.message || 'Could not update 2FA', 'error');
+                      }
+                    }} />}
                   />
                   {twoFA && (
                     <div style={{ padding: '16px 18px', background: `${theme.accent}08`, borderBottom: `1px solid ${theme.cardBorder}` }}>

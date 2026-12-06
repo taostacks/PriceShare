@@ -5,3 +5,19 @@ git commit -m "first commit"
 git branch -M main
 git remote add origin https://github.com/tsucess/PriceShare.git
 git push -u origin main
+
+
+
+
+git remote add origin https://github.com/tsucess/investlagos.git
+
+
+
+
+echo "# investlagos" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/taostacks/PriceShare.git
+git push -u origin main

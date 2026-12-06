@@ -10,6 +10,8 @@ import {
   BarChart2,
   Settings,
   Shield,
+  MessageCircle,
+  Landmark,
 } from "lucide-react";
 
 const navItems = [
@@ -17,6 +19,8 @@ const navItems = [
   { icon: Rss, label: "Feed", path: "/feed" },
   { icon: PlusSquare, label: "Post", path: "/post" },
   { icon: BarChart2, label: "Compare", path: "/compare" },
+  { icon: MessageCircle, label: "Messages", path: "/messages" },
+  { icon: Landmark, label: "Gov Report", path: "/report" },
   { icon: Settings, label: "Settings", path: "/settings" },
 ];
 

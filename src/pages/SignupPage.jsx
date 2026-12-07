@@ -59,7 +59,6 @@ function SignupPage() {
     : '';
 
   const strength = getStrength(form.password);
-  const passErrors = passwordRules.filter((r) => !r.test(form.password));
   const confirmError = touched.confirm && form.confirm && form.confirm !== form.password
     ? 'Passwords do not match' : '';
 

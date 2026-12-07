@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
-import { useAuth } from '../context/AuthContext';
 import { uploadImage, createPost, getCategories, getTags, checkPriceOutlier } from '../services/api';
 import Sidebar from '../components/Sidebar';
 import HapticButton from '../components/HapticButton';
@@ -36,7 +35,6 @@ function NewPost() {
   const navigate = useNavigate();
   const theme = useTheme();
   const { showToast } = useToast();
-  const { user } = useAuth();
   const [preview, setPreview]         = useState(null);
   const [imageFile, setImageFile]     = useState(null);
   const [imageDataUrl, setImageDataUrl] = useState(null); // from CameraCapture
@@ -404,6 +402,11 @@ function NewPost() {
                   {nigerianStates.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
                 <ErrorMsg field="state" />
+                {stateWarning && (
+                  <div style={{ fontSize: '12px', color: '#ffd600', background: 'rgba(255,214,0,0.08)', border: '1px solid rgba(255,214,0,0.25)', borderRadius: '8px', padding: '8px 12px' }}>
+                    {stateWarning}
+                  </div>
+                )}
               </div>
             </div>
 

@@ -130,7 +130,7 @@ function Settings() {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [user?.id]);
+  }, [changeLanguage, user?.id]);
 
   // Persist notification / privacy / language changes to the backend
   const persistSettings = (updatedNotif, updatedPrivacy, updatedLang) => {

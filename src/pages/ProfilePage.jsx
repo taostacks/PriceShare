@@ -379,6 +379,7 @@ function ProfilePage() {
 
           {!editing ? (
             <HapticButton
+              disabled={loadingProfile}
               onClick={() => {
                 setForm({ ...profile });
                 setEditing(true);
@@ -393,7 +394,7 @@ function ProfilePage() {
                 border: "none",
               }}
             >
-              Edit Profile
+              {loadingProfile ? "Loading Profile..." : "Edit Profile"}
             </HapticButton>
           ) : (
             <div style={{ display: "flex", gap: "8px" }}>

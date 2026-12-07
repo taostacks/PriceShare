@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
+import BrandLogo from "./BrandLogo";
 
 function SplashScreen({ onDone }) {
   const theme = useTheme();
@@ -34,57 +35,18 @@ function SplashScreen({ onDone }) {
         transition: "opacity 0.6s ease",
       }}
     >
-      {/* LOGO CIRCLE */}
+      {/* APP LOGO */}
       <div
         style={{
-          width: "100px",
-          height: "100px",
-          borderRadius: "28px",
-          background: "linear-gradient(135deg, #00e676, #00c853)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
           marginBottom: "24px",
-          boxShadow: "0 20px 60px rgba(0,230,118,0.35)",
+          borderRadius: "28px",
+          boxShadow: "0 20px 60px rgba(0,230,118,0.25)",
           transform: stage === "enter" ? "scale(0.5)" : "scale(1)",
           opacity: stage === "enter" ? 0 : 1,
           transition: "all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)",
         }}
       >
-        <span style={{ fontSize: "44px" }}>₦</span>
-      </div>
-
-      {/* TEXT */}
-      <div
-        style={{
-          textAlign: "center",
-          transform: stage === "enter" ? "translateY(20px)" : "translateY(0)",
-          opacity: stage === "enter" ? 0 : 1,
-          transition: "all 0.5s ease 0.2s",
-        }}
-      >
-        <div
-          style={{
-            fontSize: "13px",
-            letterSpacing: "5px",
-            color: "#00e676",
-            fontWeight: 800,
-            textTransform: "uppercase",
-            marginBottom: "6px",
-          }}
-        >
-          PriceShare
-        </div>
-        <div
-          style={{
-            fontSize: "11px",
-            letterSpacing: "3px",
-            color: theme.dark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.35)",
-            textTransform: "uppercase",
-          }}
-        >
-          Nigeria
-        </div>
+        <BrandLogo size={192} />
       </div>
 
       {/* TAGLINE */}

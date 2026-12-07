@@ -23,6 +23,8 @@ import AdminAlerts from './pages/admin/AdminAlerts';
 import AdminCategories from './pages/admin/AdminCategories';
 import GovReport from './pages/GovReport';
 import Messages from './pages/Messages';
+import RequireAuth from './components/RequireAuth';
+import { AuthPromptProvider } from './components/AuthPrompt';
 
 // Scrolls window to top on every route change
 function ScrollToTop() {
@@ -35,7 +37,7 @@ function ScrollToTop() {
 
 function AppContent({ showOnboarding, setShowOnboarding }) {
   return (
-    <>
+    <AuthPromptProvider>
       <ScrollToTop />
       {showOnboarding && (
         <OnboardingSlides onDone={() => {
@@ -47,15 +49,15 @@ function AppContent({ showOnboarding, setShowOnboarding }) {
         <Route path="/"          element={<LandingPage />} />
         <Route path="/login"     element={<LoginPage />} />
         <Route path="/signup"    element={<SignupPage />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/post"      element={<NewPost />} />
+        <Route path="/dashboard" element={<RequireAuth><Dashboard /></RequireAuth>} />
+        <Route path="/post"      element={<RequireAuth><NewPost /></RequireAuth>} />
         <Route path="/feed"      element={<Feed />} />
         <Route path="/compare"   element={<ComparePrices />} />
-        <Route path="/settings"  element={<Settings />} />
-        <Route path="/post/:id"  element={<PostDetail />} />
-        <Route path="/profile"    element={<ProfilePage />} />
-        <Route path="/report" element={<GovReport />} />
-        <Route path="/messages" element={<Messages />} />
+        <Route path="/settings"  element={<RequireAuth><Settings /></RequireAuth>} />
+        <Route path="/post/:id"  element={<RequireAuth><PostDetail /></RequireAuth>} />
+        <Route path="/profile"    element={<RequireAuth><ProfilePage /></RequireAuth>} />
+        <Route path="/report" element={<RequireAuth><GovReport /></RequireAuth>} />
+        <Route path="/messages" element={<RequireAuth><Messages /></RequireAuth>} />
 
         {/* ── Admin Routes ─────────────────────────────────────── */}
         <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
@@ -67,7 +69,7 @@ function AppContent({ showOnboarding, setShowOnboarding }) {
 
         <Route path="*"           element={<NotFoundPage />} />
       </Routes>
-    </>
+    </AuthPromptProvider>
   );
 }
 

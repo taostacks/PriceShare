@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { LayoutDashboard, Users, FileText, MessageSquare, Bell, ArrowLeft, Shield, Tag } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const adminNav = [
   { icon: LayoutDashboard, label: 'Overview',    path: '/admin' },
@@ -32,15 +33,13 @@ function AdminSidebar() {
         }}
       >
         {/* Logo */}
-        <div onClick={() => navigate('/')} style={{ marginBottom: '24px', paddingLeft: '12px', cursor: 'pointer' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div onClick={() => navigate('/')} style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '24px', paddingLeft: '8px', cursor: 'pointer' }}>
+          <BrandLogo size={48} />
+          <div>
             <Shield size={16} color={theme.accent} />
             <div style={{ fontSize: '11px', letterSpacing: '3px', color: theme.accent, fontWeight: 800, textTransform: 'uppercase' }}>
               Admin
             </div>
-          </div>
-          <div style={{ fontSize: '10px', color: theme.textMuted, letterSpacing: '2px', textTransform: 'uppercase', marginTop: '2px' }}>
-            PriceShare
           </div>
         </div>
 
@@ -95,7 +94,7 @@ function AdminSidebar() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Shield size={16} color={theme.accent} />
+          <BrandLogo size={36} />
           <span style={{ fontSize: '13px', fontWeight: 800, color: theme.accent }}>Admin Panel</span>
         </div>
         <button onClick={() => navigate('/dashboard')} style={{ background: 'transparent', border: 'none', color: theme.textMuted, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px' }}>

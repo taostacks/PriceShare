@@ -5,6 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { authRegister } from '../services/api';
 import HapticButton from '../components/HapticButton';
+import BrandLogo from '../components/BrandLogo';
 import { Eye, EyeOff, CheckCircle2, XCircle } from 'lucide-react';
 
 const nigerianStates = [
@@ -126,8 +127,7 @@ function SignupPage() {
       {/* NAV */}
       <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', background: theme.sidebar, borderBottom: `1px solid ${theme.sidebarBorder}`, transition: 'all 0.3s' }}>
         <div onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-          <div style={{ fontSize: '11px', letterSpacing: '4px', color: theme.accent, fontWeight: 800, textTransform: 'uppercase' }}>PriceShare</div>
-          <div style={{ fontSize: '9px', color: theme.textMuted, letterSpacing: '2px', textTransform: 'uppercase' }}>Nigeria</div>
+          <BrandLogo size={46} />
         </div>
         <HapticButton
           onClick={theme.toggleTheme}

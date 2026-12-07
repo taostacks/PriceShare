@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
+import { useAuthPrompt } from '../components/AuthPrompt';
 import { getPosts, likePost, votePost, getDashboard, getAlerts, getCategories } from '../services/api';
 import Sidebar from '../components/Sidebar';
 import SkeletonCard from '../components/SkeletonCard';
@@ -45,23 +46,31 @@ function getRelativeTime(dateStr) {
   return new Date(dateStr).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+function usePostGridColumns() {
+  const getColumns = () => {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth >= 1440) return 4;
+    if (window.innerWidth >= 1024) return 3;
+    return 2;
+  };
+  const [columns, setColumns] = useState(getColumns);
   useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth <= 768);
+    const handler = () => setColumns(getColumns());
     window.addEventListener('resize', handler);
     return () => window.removeEventListener('resize', handler);
   }, []);
-  return isMobile;
+  return columns;
 }
 
 function Feed() {
   const navigate = useNavigate();
   const theme = useTheme();
   const { showToast } = useToast();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const { showAuthPrompt } = useAuthPrompt();
   const isLoggedIn = !!user;
-  const isMobile = useIsMobile();
+  const postGridColumns = usePostGridColumns();
+  const isMobile = postGridColumns === 1;
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -167,9 +176,10 @@ function Feed() {
     setTouchStart(null);
   };
 
-  const requireAuth = (action) => {
-    if (!isLoggedIn) {
-      showToast('Sign up to like, comment and vote! 🚀', 'info');
+  const requireAuth = () => {
+    if (authLoading) return false;
+    if (!user) {
+      showAuthPrompt();
       return false;
     }
     return true;
@@ -410,8 +420,8 @@ function Feed() {
           )}
         </div>
 
-        {/* POSTS — 1 col mobile, 2 col desktop */}
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: '16px' }}>
+        {/* POSTS — 1 col mobile, 2 tablet, 3 laptop, 4 large screens */}
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${postGridColumns}, minmax(0, 1fr))`, gap: '16px' }}>
           {loading ? (
             <><SkeletonCard /><SkeletonCard /><SkeletonCard /></>
           ) : filtered.length === 0 ? (

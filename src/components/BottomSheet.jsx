@@ -2,12 +2,14 @@ import React, { useEffect, useState, useRef } from "react";
 import { useTheme } from "../context/ThemeContext";
 import { useToast } from "../context/ToastContext";
 import { useAuth } from "../context/AuthContext";
+import { useAuthPrompt } from "./AuthPrompt";
 import { getComments, addComment } from "../services/api";
 
 function BottomSheet({ isOpen, onClose, post, onAddComment }) {
   const theme = useTheme();
   const { showToast } = useToast();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
+  const { showAuthPrompt } = useAuthPrompt();
   const [commentInput, setCommentInput] = useState("");
   const [comments, setComments] = useState([]);
   const [loadingComments, setLoadingComments] = useState(false);
@@ -43,7 +45,8 @@ function BottomSheet({ isOpen, onClose, post, onAddComment }) {
 
   const handleAdd = async () => {
     if (!post || !commentInput.trim()) return;
-    if (!user) { showToast("Sign in to comment", "warning"); return; }
+    if (authLoading) return;
+    if (!user) { showAuthPrompt(); return; }
     setSubmitting(true);
     try {
       await addComment(post.id, commentInput.trim());

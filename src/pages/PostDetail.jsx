@@ -3,6 +3,7 @@ import { useNavigate, useLocation, useParams } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useToast } from "../context/ToastContext";
 import { useAuth } from "../context/AuthContext";
+import { useAuthPrompt } from "../components/AuthPrompt";
 import { getPost, likePost, getComments, addComment, getProductHistory, compareProducts } from "../services/api";
 import Sidebar from "../components/Sidebar";
 import HapticButton from "../components/HapticButton";
@@ -23,6 +24,7 @@ function PostDetail() {
   const theme = useTheme();
   const { showToast } = useToast();
   const { user } = useAuth();
+  const { showAuthPrompt } = useAuthPrompt();
 
   // Post may arrive via router state (fast path) or needs to be fetched
   const [post, setPost] = useState(location.state?.post ?? null);
@@ -92,7 +94,7 @@ function PostDetail() {
   }, [post?.product, post?.state]);
 
   const handleLike = async () => {
-    if (!user) { showToast('Sign in to like posts', 'warning'); return; }
+    if (!user) { showAuthPrompt(); return; }
     const wasLiked = liked;
     setLiked(!wasLiked);
     setLikesCount((c) => wasLiked ? c - 1 : c + 1);
@@ -105,7 +107,7 @@ function PostDetail() {
 
   const handleAddComment = async () => {
     if (!commentInput.trim()) return;
-    if (!user) { showToast('Sign in to comment', 'warning'); return; }
+    if (!user) { showAuthPrompt(); return; }
     setAddingComment(true);
     try {
       await addComment(post.id, commentInput.trim());

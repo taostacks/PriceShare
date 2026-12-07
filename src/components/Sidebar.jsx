@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
+import { useAuthPrompt } from "./AuthPrompt";
+import BrandLogo from "./BrandLogo";
 import {
   LayoutDashboard,
   Rss,
@@ -24,6 +26,10 @@ const navItems = [
   { icon: Settings, label: "Settings", path: "/settings" },
 ];
 
+const mobileNavItems = navItems.filter(
+  (item) => item.path !== "/report" && item.path !== "/settings"
+);
+
 const GRADIENT_AVATARS = [
   "linear-gradient(135deg, #00e676, #00b0ff)",
   "linear-gradient(135deg, #ff4d6d, #ff9a3c)",
@@ -37,8 +43,9 @@ function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const { t } = useLanguage();
+  const { showAuthPrompt } = useAuthPrompt();
   const [bouncing, setBouncing] = useState(null);
 
   const initials = (user?.name || "U")
@@ -85,6 +92,11 @@ function Sidebar() {
     );
 
   const handleNavClick = (path) => {
+    const authRequiredPaths = ["/dashboard", "/post", "/messages", "/report", "/settings", "/profile"];
+    if (!user && !loading && authRequiredPaths.includes(path)) {
+      showAuthPrompt();
+      return;
+    }
     setBouncing(path);
     setTimeout(() => setBouncing(null), 400);
     navigate(path);
@@ -123,28 +135,7 @@ function Sidebar() {
             cursor: "pointer",
           }}
         >
-          <div
-            style={{
-              fontSize: "11px",
-              letterSpacing: "4px",
-              color: theme.accent,
-              fontWeight: 800,
-              textTransform: "uppercase",
-              marginBottom: "4px",
-            }}
-          >
-            PriceShare
-          </div>
-          <div
-            style={{
-              fontSize: "10px",
-              color: theme.textMuted,
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-            }}
-          >
-            Nigeria
-          </div>
+          <BrandLogo size={88} />
         </div>
 
         {/* NAV ITEMS */}
@@ -206,7 +197,7 @@ function Sidebar() {
 
         {/* PROFILE */}
         <div
-          onClick={() => navigate("/profile")}
+          onClick={() => handleNavClick("/profile")}
           style={{
             padding: "14px",
             background: theme.profileBg,
@@ -259,30 +250,30 @@ function Sidebar() {
         }}
       >
         <div onClick={() => navigate("/")} style={{ cursor: "pointer" }}>
-          <div
-            style={{
-              fontSize: "11px",
-              letterSpacing: "3px",
-              color: theme.accent,
-              fontWeight: 800,
-              textTransform: "uppercase",
-            }}
-          >
-            PriceShare
-          </div>
-          <div
-            style={{
-              fontSize: "9px",
-              color: theme.textMuted,
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-            }}
-          >
-            Nigeria
-          </div>
+          <BrandLogo size={42} />
         </div>
-        <div onClick={() => navigate("/profile")} style={{ cursor: "pointer" }}>
-          <AvatarCircle size={36} fontSize={11} />
+        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <div onClick={() => handleNavClick("/profile")} style={{ cursor: "pointer" }}>
+            <AvatarCircle size={36} fontSize={11} />
+          </div>
+          <button
+            type="button"
+            aria-label="Government Report"
+            title="Government Report"
+            onClick={() => handleNavClick("/report")}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 0,
+              border: 0,
+              background: "transparent",
+              color: location.pathname === "/report" ? theme.navActiveText : theme.navText,
+              cursor: "pointer",
+            }}
+          >
+            <Landmark size={21} strokeWidth={location.pathname === "/report" ? 2.5 : 1.8} />
+          </button>
         </div>
       </div>
 
@@ -312,7 +303,7 @@ function Sidebar() {
             alignItems: "flex-end",
           }}
         >
-          {navItems.map((item) => {
+          {mobileNavItems.map((item) => {
             const active = location.pathname === item.path;
             const isPost = item.path === "/post";
             const isBouncing = bouncing === item.path;

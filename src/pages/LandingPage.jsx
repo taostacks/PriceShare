@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import HapticButton from "../components/HapticButton";
+import BrandLogo from "../components/BrandLogo";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 480);
@@ -49,27 +50,7 @@ function LandingPage() {
           onClick={() => navigate("/")}
           style={{ cursor: "pointer", flexShrink: 0 }}
         >
-          <div
-            style={{
-              fontSize: "11px",
-              letterSpacing: "4px",
-              color: theme.accent,
-              fontWeight: 800,
-              textTransform: "uppercase",
-            }}
-          >
-            PriceShare
-          </div>
-          <div
-            style={{
-              fontSize: "9px",
-              color: theme.textMuted,
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-            }}
-          >
-            Nigeria
-          </div>
+          <BrandLogo size={48} />
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <HapticButton
